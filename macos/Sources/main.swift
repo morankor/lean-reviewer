@@ -147,6 +147,8 @@ final class NativeBridge: NSObject, WKScriptMessageHandler {
             handleCancelLlm(id: id, params: params)
         case "verifyLean":
             handleVerifyLean(id: id, params: params)
+        case "openExternal":
+            handleOpenExternal(id: id, params: params)
         default:
             resolveJS(id: id, ok: false, payload: ["error": "Unknown action: \(action)"])
         }
@@ -942,6 +944,20 @@ final class NativeBridge: NSObject, WKScriptMessageHandler {
         }
     }
 
+    private func handleOpenExternal(id: String, params: [String: Any]) {
+        guard let raw = params["url"] as? String,
+              let url = URL(string: raw),
+              let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http" else {
+            resolveJS(id: id, ok: false, payload: ["error": "Invalid URL"])
+            return
+        }
+        DispatchQueue.main.async {
+            NSWorkspace.shared.open(url)
+        }
+        resolveJS(id: id, ok: true, payload: ["opened": true])
+    }
+
     // MARK: Real Lean 4 Compiler Verification (lean / lake env lean)
 
     private func findExecutable(_ name: String) -> String? {
@@ -1236,7 +1252,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         // App menu
         let appMenuItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About Lean Reviewer", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: "About Lean Reviewer", action: #selector(menuAbout), keyEquivalent: "")
         appMenu.addItem(NSMenuItem.separator())
         appMenu.addItem(withTitle: "Settings…", action: #selector(menuSettings), keyEquivalent: ",")
         appMenu.addItem(NSMenuItem.separator())
@@ -1301,6 +1317,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         NSApp.mainMenu = mainMenu
     }
 
+    @objc private func menuAbout() { bridge.emitEvent(name: "menu:openAbout") }
     @objc private func menuOpenFile() { bridge.emitEvent(name: "menu:openFile") }
     @objc private func menuOpenFolder() { bridge.emitEvent(name: "menu:openFolder") }
     @objc private func menuNewScratchpad() { bridge.emitEvent(name: "menu:newScratchpad") }

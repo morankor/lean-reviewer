@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: Lean Reviewer
+message: "If you use Lean Reviewer in your research, formalization, or teaching, please cite it as below."
+type: software
+authors:
+  - given-names: Moran
+    family-names: Koren
+repository-code: "https://github.com/morankor/lean-reviewer"
+url: "https://github.com/morankor/lean-reviewer"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-24"
+keywords:
+  - lean4
+  - formal-verification
+  - theorem-proving
+  - mathematics
+  - macos

@@ -10,7 +10,7 @@ export function exportToMarkdown(doc: ReviewDocument, sourceFileName: string): s
   lines.push(
     `> Source: \`${sourceFileName}\` · Detail: **${doc.detailLevel}**${
       doc.model ? ` · Model: \`${doc.model}\`` : ''
-    }`
+    } · Generated with [Lean Reviewer](https://github.com/morankor/lean-reviewer)`
   );
   lines.push('');
 

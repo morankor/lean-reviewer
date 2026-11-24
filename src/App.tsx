@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   FileCode2,
   FolderOpen,
+  Info,
   PanelLeft,
   Settings as SettingsIcon,
   Sun,
@@ -46,12 +47,14 @@ import { LeanCodePane } from './components/LeanCodePane';
 import { InspectorTab } from './components/LeanInspectorDrawer';
 import { ReviewPane } from './components/ReviewPane';
 import { SettingsModal } from './components/SettingsModal';
+import { AboutModal } from './components/AboutModal';
 
 const INITIAL_SAMPLE = SAMPLE_LEAN_FILES[0];
 
 export const App: React.FC = () => {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [rootName, setRootName] = useState<string | null>(null);
   const [fileTree, setFileTree] = useState<FileTreeNode[]>([]);
@@ -472,6 +475,7 @@ export const App: React.FC = () => {
       onNativeEvent('menu:exportMarkdown', () => handleExportMarkdown()),
       onNativeEvent('menu:exportLatex', () => handleExportLatex()),
       onNativeEvent('menu:openSettings', () => setSettingsOpen(true)),
+      onNativeEvent('menu:openAbout', () => setAboutOpen(true)),
       onNativeEvent('menu:toggleSidebar', () => setSidebarOpen((s) => !s)),
       onNativeEvent('menu:setDetailLevel', (payload) => {
         if (typeof payload === 'string') {
@@ -667,6 +671,15 @@ export const App: React.FC = () => {
             <SettingsIcon size={14} />
             <span>Settings</span>
           </button>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setAboutOpen(true)}
+            title="About Lean Reviewer & Support"
+            aria-label="About Lean Reviewer"
+          >
+            <Info size={15} />
+          </button>
         </div>
       </header>
 
@@ -784,6 +797,8 @@ export const App: React.FC = () => {
           onClose={() => setSettingsOpen(false)}
         />
       )}
+
+      {aboutOpen && <AboutModal onClose={() => setAboutOpen(false)} />}
 
       {toastMessage && <div className="toast">{toastMessage}</div>}
     </div>

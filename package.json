@@ -1,6 +1,13 @@
 {
   "name": "lean-reviewer",
   "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Moran Koren",
+  "homepage": "https://github.com/morankor/lean-reviewer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/morankor/lean-reviewer.git"
+  },
   "private": true,
   "type": "module",
   "scripts": {
