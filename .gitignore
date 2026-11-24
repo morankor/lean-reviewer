@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-app/
+
+# macOS
+.DS_Store
+*.swp
+
+# Logs & local env
+*.log
+.env
+.env.local
