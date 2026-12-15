@@ -25,7 +25,7 @@ Created by **Moran Koren**.
 
 ## Building from Source (macOS)
 
-Requirements: Node.js 20+, Xcode Command Line Tools (`swiftc`), and optionally Lean 4 (`elan`) for live kernel verification.
+Requirements: Node.js 22.12+, Xcode Command Line Tools (`swiftc`), and optionally Lean 4 (`elan`) for live kernel verification.
 
 ```bash
 npm install
